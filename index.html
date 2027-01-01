@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#061411">
+  <title>Ilha Brava — Battle Royale de habilidades roubadas</title>
+  <meta name="description" content="Entre na Ilha Brava, elimine adversários e roube as habilidades deles. Battle royale leve, direto no navegador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23081513'/%3E%3Cpath d='M25 6c2 8 11 11 11 23a12 12 0 0 1-24 0c0-5 2.5-8 5-10 .5 4 2.5 6 4.5 7 .5-7-1.5-13 3.5-20z' fill='%23ff8a1f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" data-view="lobby">
+
+  <!-- ================================================================ -->
+  <!-- LOBBY                                                            -->
+  <!-- ================================================================ -->
+  <section id="lobby" class="screen lobby" aria-label="Lobby">
+    <div class="lobby-art" aria-hidden="true">
+      <svg class="art-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#03131a"/><stop offset=".26" stop-color="#082a31"/>
+            <stop offset=".50" stop-color="#154749"/><stop offset=".70" stop-color="#9b4931"/>
+            <stop offset=".84" stop-color="#ee863d"/><stop offset=".95" stop-color="#ffc166"/><stop offset="1" stop-color="#ffd98d"/>
+          </linearGradient>
+          <radialGradient id="sunG" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff6d0"/><stop offset=".38" stop-color="#ffd071"/><stop offset=".72" stop-color="#ff9c45" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0964f"/><stop offset=".09" stop-color="#c8663c"/><stop offset=".27" stop-color="#2b6b68"/><stop offset=".66" stop-color="#103e47"/><stop offset="1" stop-color="#061b23"/>
+          </linearGradient>
+          <linearGradient id="jacketG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb23e"/><stop offset=".34" stop-color="#ff7a1f"/><stop offset=".74" stop-color="#c63f14"/><stop offset="1" stop-color="#7d2410"/>
+          </linearGradient>
+          <linearGradient id="jacketShade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3b1208" stop-opacity=".62"/><stop offset=".48" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#ffe0a0" stop-opacity=".22"/>
+          </linearGradient>
+          <linearGradient id="vestG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a403a"/><stop offset=".5" stop-color="#15231f"/><stop offset="1" stop-color="#0a1211"/>
+          </linearGradient>
+          <linearGradient id="pantsG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#29403a"/><stop offset=".5" stop-color="#13211f"/><stop offset="1" stop-color="#08110f"/>
+          </linearGradient>
+          <linearGradient id="scarfG" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffa236"/><stop offset=".42" stop-color="#f2551f"/><stop offset="1" stop-color="#9d1f15"/>
+          </linearGradient>
+          <linearGradient id="gunG" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#121a1c"/><stop offset=".55" stop-color="#2d3c3f"/><stop offset="1" stop-color="#5c6d6e"/>
+          </linearGradient>
+          <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c78457"/><stop offset=".55" stop-color="#9a5b36"/><stop offset="1" stop-color="#60331f"/>
+          </linearGradient>
+          <linearGradient id="rimG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe3a3" stop-opacity=".95"/><stop offset="1" stop-color="#ff9a40" stop-opacity=".12"/>
+          </linearGradient>
+          <filter id="blurBig" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="24"/></filter>
+          <filter id="glowSoft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+
+        <!-- céu -->
+        <rect width="1600" height="606" fill="url(#skyG)"/>
+        <g fill="#ffe6b0" opacity=".55">
+          <circle cx="180" cy="72" r="1.6"/><circle cx="340" cy="130" r="1.2"/><circle cx="520" cy="60" r="1.5"/><circle cx="720" cy="112" r="1"/><circle cx="1180" cy="70" r="1.4"/><circle cx="1410" cy="140" r="1.1"/><circle cx="980" cy="54" r="1"/><circle cx="70" cy="190" r="1.2"/>
+        </g>
+        <!-- sol -->
+        <circle cx="1052" cy="500" r="330" fill="url(#sunG)" opacity=".8"/>
+        <circle cx="1052" cy="500" r="232" fill="url(#sunG)" opacity=".8"/>
+        <circle cx="1052" cy="500" r="112" fill="#ffe2a0"/>
+        <rect x="885" y="524" width="334" height="7" rx="3.5" fill="#f09a58" opacity=".38"/>
+        <rect x="918" y="548" width="268" height="5" rx="2.5" fill="#ee8a4c" opacity=".34"/>
+        <!-- nuvens -->
+        <g class="cloud cloud-a" fill="#163a3e" opacity=".86">
+          <ellipse cx="250" cy="390" rx="228" ry="19"/><ellipse cx="392" cy="372" rx="126" ry="15"/><ellipse cx="124" cy="412" rx="148" ry="11"/>
+        </g>
+        <g class="cloud cloud-b" fill="#1b4143" opacity=".8">
+          <ellipse cx="1370" cy="322" rx="244" ry="21"/><ellipse cx="1486" cy="300" rx="150" ry="15"/><ellipse cx="1248" cy="350" rx="150" ry="10"/>
+        </g>
+        <g class="cloud cloud-c" fill="#ffb16a" opacity=".62">
+          <ellipse cx="1030" cy="462" rx="250" ry="9"/><ellipse cx="1218" cy="482" rx="150" ry="7"/><ellipse cx="878" cy="489" rx="112" ry="6"/>
+        </g>
+        <!-- montanhas -->
+        <path d="M0 606 L0 540 L84 518 L172 558 L276 506 L384 556 L476 528 L590 582 L648 606 Z" fill="#153a3d" opacity=".92"/>
+        <path d="M820 606 L902 562 L1006 578 L1128 534 L1222 570 L1328 548 L1440 578 L1538 542 L1600 562 L1600 606 Z" fill="#14373a" opacity=".88"/>
+        <!-- mar -->
+        <rect y="600" width="1600" height="300" fill="url(#seaG)"/>
+        <rect y="598" width="1600" height="4" fill="#ffd48c" opacity=".55"/>
+        <path d="M1222 602 Q1290 566 1358 588 Q1392 580 1440 602 Z" fill="#10343a" opacity=".9"/>
+        <path d="M742 600 l20 -34 2 34 z M761 600 l3 -24 8 24 z" fill="#102f35" opacity=".85"/>
+        <g class="sea-glint" fill="#ffd58a">
+          <rect x="962" y="618" width="180" height="8" rx="4" opacity=".62"/>
+          <rect x="982" y="640" width="140" height="7" rx="3.5" opacity=".52"/>
+          <rect x="1004" y="664" width="96" height="6" rx="3" opacity=".46"/>
+          <rect x="1018" y="692" width="68" height="5" rx="2.5" opacity=".4"/>
+          <rect x="1030" y="722" width="44" height="5" rx="2.5" opacity=".34"/>
+          <rect x="1038" y="758" width="28" height="4" rx="2" opacity=".28"/>
+        </g>
+        <!-- ondas -->
+        <g fill="none" stroke="#9ad9cf" stroke-linecap="round" opacity=".22">
+          <path d="M420 676 q24 -8 48 0 t48 0" stroke-width="3"/><path d="M1260 704 q26 -9 52 0 t52 0" stroke-width="3"/>
+          <path d="M600 758 q30 -10 60 0 t60 0" stroke-width="3.4"/><path d="M1110 792 q34 -10 68 0 t68 0" stroke-width="3.4"/>
+          <path d="M250 720 q24 -8 48 0 t48 0" stroke-width="2.6"/>
+        </g>
+
+        <!-- torre de observação -->
+        <g class="tower" stroke="#041211" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1394 812 L1440 646 L1486 812"/><path d="M1410 726 h60 M1420 688 h40 M1432 646 v-74"/>
+          <path d="M1402 694 L1474 770 M1474 694 L1402 770" stroke-width="4"/>
+          <rect x="1408" y="558" width="64" height="22" rx="5" fill="#041211" stroke="none"/>
+          <path d="M1440 558V508M1440 520l26 9M1440 536l18 7" stroke-width="4"/>
+        </g>
+        <circle class="beacon" cx="1440" cy="504" r="6.5" fill="#ff5b36"/>
+        <circle class="beacon-halo" cx="1440" cy="504" r="19" fill="#ff5b36" opacity=".25"/>
+
+        <!-- palmeiras -->
+        <g fill="#041312">
+          <path d="M96 792 C 88 700 106 614 140 520 L 155 524 C 124 616 112 704 120 792 Z"/>
+          <g class="frond frond-a">
+            <path d="M147 522 C 92 490 42 502 6 540 C 56 520 100 520 148 542 Z"/>
+            <path d="M147 522 C 132 464 92 436 46 428 C 92 454 122 486 134 534 Z"/>
+            <path d="M147 522 C 176 464 228 442 282 446 C 230 466 188 492 162 536 Z"/>
+            <path d="M147 522 C 212 504 268 526 306 568 C 256 540 208 530 152 542 Z"/>
+            <path d="M147 522 C 150 474 170 446 204 430 C 182 462 162 492 152 534 Z"/>
+          </g>
+        </g>
+        <g fill="#041312" opacity=".9">
+          <path d="M1548 806 C 1542 734 1552 660 1576 590 L 1588 594 C 1566 664 1558 734 1566 806 Z"/>
+          <g class="frond frond-b">
+            <path d="M1580 592 C 1532 562 1492 570 1462 602 C 1504 588 1540 590 1582 608 Z"/>
+            <path d="M1580 592 C 1588 548 1612 526 1640 520 L 1640 560 C 1614 562 1596 574 1586 604 Z"/>
+            <path d="M1580 592 C 1578 550 1558 524 1530 512 C 1554 540 1568 566 1576 604 Z"/>
+          </g>
+        </g>
+
+        <!-- colina do primeiro plano -->
+        <path d="M0 900 L0 742 C 92 696 196 704 300 736 C 396 766 474 806 566 834 C 648 860 706 880 770 900 Z" fill="#061615"/>
+        <path d="M0 900 L0 800 C 86 770 178 786 252 818 C 318 846 356 874 392 900 Z" fill="#04100f"/>
+        <path d="M1108 900 C 1198 850 1300 820 1398 802 C 1480 786 1546 768 1600 740 L1600 900 Z" fill="#061615"/>
+
+        <!-- FIGURA: operador de costas -->
+        <g class="hero-figure">
+          <!-- pernas -->
+          <path d="M762 686 C 750 746 736 812 726 900 L 802 900 C 802 818 810 762 824 700 Z" fill="url(#pantsG)"/>
+          <path d="M842 700 C 858 760 878 822 890 900 L 966 900 C 946 808 922 744 902 686 Z" fill="url(#pantsG)"/>
+          <path d="M760 704 C 752 762 742 820 736 878" fill="none" stroke="#38534a" stroke-width="6" opacity=".5" stroke-linecap="round"/>
+          <path d="M906 704 C 922 758 942 820 956 878" fill="none" stroke="#ffb45c" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+          <path d="M744 760 l18 -8 20 64 -18 12 z" fill="#2c433b" stroke="#0a1412" stroke-width="3"/>
+          <path d="M914 756 l24 4 -8 68 -22 -4 z" fill="#2c433b" stroke="#0a1412" stroke-width="3"/>
+          <!-- joelheiras -->
+          <path d="M742 816 C 760 800 792 802 810 822 L 804 862 C 786 874 756 870 738 850 Z" fill="#14201e" stroke="#ff7a1f" stroke-width="4"/>
+          <path d="M888 822 C 908 806 938 810 954 832 L 950 872 C 932 886 902 880 886 860 Z" fill="#14201e" stroke="#ff9a2e" stroke-width="4"/>
+          <!-- botas -->
+          <path d="M722 884 C 746 878 786 880 806 888 L 806 900 L 720 900 Z" fill="#0a1211"/>
+          <path d="M888 888 C 912 880 950 882 972 892 L 972 900 L 888 900 Z" fill="#0a1211"/>
+
+          <!-- tronco / jaqueta -->
+          <path d="M704 450 C 730 420 778 408 832 408 C 888 408 934 420 960 450 C 950 520 928 590 916 650 C 906 684 898 704 886 720 L 774 720 C 760 700 746 672 734 636 C 716 580 700 512 704 450 Z" fill="url(#jacketG)"/>
+          <path d="M704 450 C 730 420 778 408 832 408 C 888 408 934 420 960 450 C 950 520 928 590 916 650 C 906 684 898 704 886 720 L 774 720 C 760 700 746 672 734 636 C 716 580 700 512 704 450 Z" fill="url(#jacketShade)"/>
+          <path d="M724 594 C 758 612 788 618 822 618 M 922 566 C 892 594 870 606 850 612 M 760 676 C 784 686 806 690 828 690" fill="none" stroke="#77220f" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+          <path d="M961 452 C 950 520 928 590 916 650 C 906 684 898 704 886 720" fill="none" stroke="url(#rimG)" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- lenço ao vento -->
+          <g class="hero-scarf">
+            <path d="M800 396 C 744 396 700 422 648 434 C 588 448 540 442 482 478 C 548 486 604 482 664 468 C 708 456 750 438 792 432 Z" fill="url(#scarfG)"/>
+            <path d="M792 418 C 744 436 700 462 654 492 C 610 520 566 520 516 552 C 586 552 640 536 692 506 C 734 482 768 458 804 442 Z" fill="#d9441c"/>
+            <path d="M796 400 C 744 400 702 426 650 438 C 594 450 546 446 500 466" fill="none" stroke="#ffcd6d" stroke-width="4" opacity=".6" stroke-linecap="round"/>
+            <path d="M618 440 C 628 452 628 468 622 482 M 556 456 C 566 464 566 474 560 482 M 700 470 C 708 484 706 498 698 510" fill="none" stroke="#8f2014" stroke-width="10" opacity=".55" stroke-linecap="round"/>
+          </g>
+
+          <!-- colete tático -->
+          <path d="M734 460 C 760 440 792 436 832 436 C 872 436 904 440 930 458 L 912 648 C 898 684 880 706 856 720 L 808 720 C 784 706 764 684 750 648 Z" fill="url(#vestG)" stroke="#091110" stroke-width="3"/>
+          <path d="M832 448 V 706" stroke="#ffffff" stroke-width="2.5" opacity=".07"/>
+          <path d="M760 512 h 140 M 756 540 h 148 M 754 568 h 150 M 752 596 h 152" stroke="#345048" stroke-width="5" stroke-dasharray="18 9" opacity=".75"/>
+          <g fill="#263c36" stroke="#0a1211" stroke-width="3">
+            <rect x="766" y="620" width="42" height="60" rx="8"/><rect x="813" y="618" width="46" height="66" rx="8"/><rect x="864" y="622" width="38" height="56" rx="8"/>
+          </g>
+          <g fill="#405d54">
+            <rect x="770" y="624" width="34" height="16" rx="5"/><rect x="817" y="622" width="38" height="17" rx="5"/><rect x="868" y="626" width="30" height="15" rx="5"/>
+          </g>
+          <g fill="#ffb23e"><circle cx="787" cy="632" r="3.2"/><circle cx="836" cy="630" r="3.2"/><circle cx="883" cy="634" r="3.2"/></g>
+          <!-- cápsula de energia roubada -->
+          <g transform="rotate(8 890 526)">
+            <rect x="878" y="498" width="26" height="60" rx="9" fill="#0b1b1a" stroke="#2c4a45" stroke-width="3"/>
+            <rect x="884" y="507" width="14" height="32" rx="6" fill="#3df0d7"/>
+            <rect x="885" y="508" width="12" height="30" rx="5" fill="#7dfff0"/>
+            <circle cx="891" cy="548" r="3.5" fill="#ffb23e"/>
+          </g>
+          <!-- alça da arma -->
+          <path d="M928 452 C 890 522 830 612 768 704" fill="none" stroke="#5b2c1a" stroke-width="17" stroke-linecap="round"/>
+          <path d="M928 452 C 890 522 830 612 768 704" fill="none" stroke="#c2753f" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 8"/>
+
+          <!-- braço esquerdo -->
+          <path d="M708 452 C 682 490 664 548 664 598 C 666 628 686 656 716 674 L 742 616 C 724 600 720 572 730 532 L 744 478 Z" fill="url(#jacketG)"/>
+          <path d="M708 452 C 682 490 664 548 664 598 C 666 628 686 656 716 674 L 742 616 C 724 600 720 572 730 532 L 744 478 Z" fill="url(#jacketShade)" opacity=".7"/>
+          <path d="M676 560 C 690 582 712 592 730 590" fill="none" stroke="#7a2410" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+          <path d="M710 654 C 724 640 742 632 752 630 L 738 668 C 726 674 716 674 710 668 Z" fill="#131f1d"/>
+          <!-- braço direito -->
+          <path d="M952 452 C 980 492 992 544 982 590 C 974 622 950 648 924 666 L 898 616 C 914 602 930 580 932 548 C 934 520 924 492 916 470 Z" fill="url(#jacketG)"/>
+          <path d="M952 452 C 980 492 992 544 982 590 C 974 622 950 648 924 666 L 898 616 C 914 602 930 580 932 548 C 934 520 924 492 916 470 Z" fill="url(#jacketShade)" opacity=".55"/>
+          <path d="M982 500 C 992 544 984 594 954 634" fill="none" stroke="url(#rimG)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M942 604 C 956 610 956 632 940 642" fill="none" stroke="#7a2410" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+
+          <!-- fuzil nas costas -->
+          <g transform="translate(838 560) rotate(-55.2)">
+            <rect x="-208" y="-2" width="384" height="23" rx="10" fill="#020908" opacity=".32" transform="translate(10 12)"/>
+            <path d="M130 -20 L 216 -26 L 232 8 L 214 30 L 150 20 Z" fill="#1b292b" stroke="#091213" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M152 -3 L 206 -9" stroke="#ff9d3c" stroke-width="6" opacity=".88" stroke-linecap="round"/>
+            <rect x="-95" y="-15" width="240" height="34" rx="8" fill="url(#gunG)" stroke="#091213" stroke-width="3"/>
+            <rect x="-70" y="-22" width="122" height="8" rx="3" fill="#394b4e"/>
+            <rect x="-195" y="-11" width="108" height="25" rx="7" fill="#1b292b" stroke="#091213" stroke-width="3"/>
+            <path d="M-180 -4 h80 M-180 4 h80" fill="none" stroke="#4a6467" stroke-width="2.5" opacity=".65"/>
+            <path d="M-150 -12 v26 M-120 -12 v26 M-90 -12 v26" fill="none" stroke="#0b1516" stroke-width="3" opacity=".85"/>
+            <rect x="-282" y="-5" width="96" height="11" rx="4" fill="#29393c" stroke="#091213" stroke-width="2.5"/>
+            <rect x="-298" y="-9" width="24" height="19" rx="4" fill="#10191b"/>
+            <path d="M10 16 L 54 16 L 68 72 L 28 80 Z" fill="#172325" stroke="#091213" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 34 L 56 34 M28 48 L 60 48" fill="none" stroke="#40575a" stroke-width="3" opacity=".55"/>
+            <path d="M-12 18 q -6 20 -20 26" fill="none" stroke="#26373a" stroke-width="7" stroke-linecap="round"/>
+            <rect x="-20" y="-32" width="86" height="18" rx="8" fill="#172325" stroke="#091213" stroke-width="3"/>
+            <rect x="-8" y="-37" width="24" height="9" rx="3" fill="#293b3e"/><rect x="26" y="-37" width="24" height="9" rx="3" fill="#293b3e"/>
+            <path d="M-116 -13 v30 M-103 -13 v30" fill="none" stroke="#ff8a1f" stroke-width="5" opacity=".9"/>
+          </g>
+          <!-- luva direita sobre a alça -->
+          <path d="M892 618 C 910 606 934 612 940 628 C 946 646 932 664 910 668 C 896 668 886 654 886 638 Z" fill="#121e1c" stroke="#2e4942" stroke-width="3"/>
+          <path d="M900 636 C 912 630 926 632 934 640 M 898 650 C 912 646 922 648 928 654" fill="none" stroke="#44635a" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- gola, pescoço e cabeça -->
+          <path d="M770 408 C 790 388 874 388 894 408 L 882 446 C 850 462 814 462 782 446 Z" fill="#1a2825"/>
+          <path d="M810 374 C 814 396 852 396 856 374 L 866 404 C 850 416 816 416 800 404 Z" fill="#7e452b"/>
+          <ellipse cx="832" cy="344" rx="44" ry="50" fill="url(#skinG)"/>
+          <ellipse cx="788" cy="350" rx="8" ry="13" fill="#8b5132"/><ellipse cx="876" cy="350" rx="8" ry="13" fill="#8b5132"/>
+          <path d="M794 354 C 804 384 862 384 870 354 C 868 376 854 392 832 394 C 810 392 796 376 794 354 Z" fill="#171210"/>
+          <!-- boné -->
+          <path d="M786 332 C 784 295 805 269 832 268 C 862 269 882 295 880 332 C 862 344 804 344 786 332 Z" fill="#1c2b28"/>
+          <path d="M836 270 C 860 274 876 296 876 322" fill="none" stroke="#3c5751" stroke-width="7" opacity=".55" stroke-linecap="round"/>
+          <path d="M832 270 V 336 M 802 286 C 808 302 808 318 802 332 M 862 286 C 856 302 856 318 862 332" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".1"/>
+          <path d="M800 331 C 816 339 848 339 864 331 L 862 346 C 846 351 818 351 802 346 Z" fill="#0e1716"/>
+          <rect x="821" y="337" width="22" height="7" rx="3.5" fill="#ff8a1f"/>
+          <!-- headset -->
+          <path d="M790 316 C 798 282 866 282 874 316" fill="none" stroke="#0d1716" stroke-width="9" stroke-linecap="round"/>
+          <rect x="776" y="326" width="21" height="37" rx="9" fill="#111d1c" stroke="#2e4b45" stroke-width="2.5"/>
+          <rect x="867" y="326" width="21" height="37" rx="9" fill="#111d1c" stroke="#2e4b45" stroke-width="2.5"/>
+          <circle cx="878" cy="344" r="3.4" fill="#46f2da"/>
+          <path d="M880 334 C 885 302 868 275 844 270" fill="none" stroke="#ffe3a3" stroke-width="3.2" opacity=".7" stroke-linecap="round"/>
+        </g>
+
+        <!-- arbustos na colina -->
+        <g fill="#04100f">
+          <ellipse cx="470" cy="856" rx="56" ry="22"/><ellipse cx="520" cy="874" rx="42" ry="16"/><ellipse cx="1240" cy="862" rx="60" ry="20"/><ellipse cx="1190" cy="878" rx="44" ry="15"/>
+        </g>
+        <g fill="#0b2420">
+          <path d="M360 842 q8 -30 18 -4 q10 -26 18 2 q12 -16 16 10 Z"/><path d="M1210 846 q8 -30 18 -4 q10 -26 18 2 q12 -16 16 10 Z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="lobby-shade" aria-hidden="true"></div>
+    <div class="embers" id="embers" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand" aria-label="Ilha Brava Battle Royale">
+        <div class="brand-mark">
+          <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 10v18c0 8-8 13-18 15C10 41 2 36 2 28V10z" fill="#ff8a1f"/><path d="M20 5 34 12v16c0 6.2-6.4 10.2-14 12-7.6-1.8-14-5.8-14-12V12z" fill="#0c1a17"/><path d="M21 10c1.4 5 6.8 7.2 6.8 12.8a6.8 6.8 0 0 1-13.6 0c0-2.4 1.2-4.1 2.8-5.3.2 2.2 1.2 3.4 2.4 3.8-.2-4-1.2-7.2 1.6-11.3z" fill="#ffb23e"/></svg>
+        </div>
+        <div class="brand-text"><strong>ILHA BRAVA</strong><span>BATTLE ROYALE</span></div>
+      </div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item is-active" data-panel="home">Início</button>
+        <button class="nav-item" data-panel="abilities">Habilidades</button>
+        <button class="nav-item" data-panel="arsenal">Arsenal</button>
+        <button class="nav-item" data-panel="ranking">Ranking</button>
+      </nav>
+      <div class="top-actions">
+        <div class="wallet" title="Suas recompensas">
+          <span class="wallet-item"><span class="wallet-ico fragment" data-icon="fragment"></span>1.250</span>
+          <span class="wallet-item"><span class="wallet-ico gem" data-icon="gem"></span>25</span>
+        </div>
+        <button class="icon-btn" id="btn-sound" aria-label="Desativar som" title="Som"><span data-icon="volume"></span></button>
+        <div class="profile-mini" title="Seu perfil">
+          <div class="avatar">R</div>
+          <div class="profile-meta"><strong>Recruta_01</strong><span>Nível 12</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="lobby-main">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>TEMPORADA 01 <i>·</i> RUMO AO TOPO</div>
+        <h1><span>ELIMINE.</span><span class="accent">ROUBE.</span><span>DOMINE.</span></h1>
+        <p>Entre na ilha, derrube adversários e <strong>roube a habilidade</strong> de cada um deles. Só um sai campeão.</p>
+      </div>
+
+      <aside class="mode-panel" aria-label="Modo de jogo">
+        <div class="mode-top">
+          <span class="tag tag-hot"><i></i>TEMPORADA 01</span>
+          <span class="mode-solo">SOLO · 20 JOGADORES</span>
+        </div>
+        <div class="mode-title-row">
+          <div>
+            <h2>BATTLE ROYALE</h2>
+            <p class="mode-map">ILHA BRAVA <span>·</span> PARTIDA RÁPIDA</p>
+          </div>
+          <div class="mode-crest" data-icon="crown"></div>
+        </div>
+        <div class="map-card">
+          <div class="map-preview-wrap">
+            <canvas id="lobby-map" width="640" height="640" aria-label="Mapa da Ilha Brava"></canvas>
+            <div class="map-badge"><i></i>MAPA ATUAL</div>
+          </div>
+          <div class="map-side">
+            <span class="mini-kicker">ROTA AÉREA</span>
+            <ol class="route-list">
+              <li><span>1</span><div><strong>Campus Aurora</strong><small>Saída pelo sul</small></div></li>
+              <li><span>2</span><div><strong>Central Cinza</strong><small>Pulo automático</small></div></li>
+              <li><span>3</span><div><strong>Pico do Farol</strong><small>Saída pelo norte</small></div></li>
+            </ol>
+            <div class="map-facts">
+              <div><strong>11</strong><span>regiões</span></div>
+              <div><strong>8</strong><span>habilidades</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mode-features">
+          <div class="feature"><span class="feature-ico" data-icon="users"></span><div><strong>20</strong><small>jogadores</small></div></div>
+          <div class="feature"><span class="feature-ico" data-icon="clock"></span><div><strong>~3 min</strong><small>partida</small></div></div>
+          <div class="feature"><span class="feature-ico" data-icon="sparkles"></span><div><strong>2 + base</strong><small>habilidades</small></div></div>
+        </div>
+        <button class="btn-start" id="btn-start" aria-label="Iniciar partida">
+          <span class="btn-start-shine" aria-hidden="true"></span>
+          <span class="btn-start-icon" data-icon="play"></span>
+          <span class="btn-start-copy"><strong>INICIAR PARTIDA</strong><small>ESPAÇO ou toque para começar</small></span>
+          <span class="btn-start-arrow" data-icon="arrowRight"></span>
+        </button>
+        <div class="mode-status"><span><i class="online-dot"></i>Servidor Brasil · 18 ms</span><span id="lobby-online">84.219 online</span></div>
+      </aside>
+
+      <section class="loadout-panel" aria-label="Suas habilidades">
+        <div class="loadout-head">
+          <div>
+            <span class="mini-kicker">SEU ARSENAL DE RUA</span>
+            <h3>HABILIDADES ROUBADAS</h3>
+          </div>
+          <button class="link-btn" id="btn-all-abilities">Ver as 8 <span data-icon="chevronRight"></span></button>
+        </div>
+        <div class="loadout-body">
+          <div class="ability-slots" id="loadout-slots" role="tablist" aria-label="Espaços de habilidade"></div>
+          <div class="loadout-info" aria-live="polite">
+            <div class="loadout-info-top"><strong id="slot-name">Passo Relâmpago</strong><span class="type-pill" id="slot-type">MOBILIDADE</span></div>
+            <p id="slot-desc">Avance 150 unidades na direção da mira. Sua habilidade base, sempre com você.</p>
+            <span class="loadout-tip" id="slot-tip">Dica: elimine alguém para preencher o próximo espaço.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lobby-footer">
+      <span><kbd>WASD</kbd> mover</span><i>·</i><span><kbd>MOUSE</kbd> mirar e atirar</span><i>·</i><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> habilidades</span><i>·</i><span><kbd>ESC</kbd> pausa</span>
+      <span class="lobby-version">ILHA BRAVA v1.0 · FEITO PARA JOGAR NO NAVEGADOR</span>
+    </footer>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- JOGO                                                             -->
+  <!-- ================================================================ -->
+  <section id="game" class="game" data-phase="idle" aria-label="Partida em andamento" hidden>
+    <canvas id="game-canvas" aria-label="Campo de batalha"></canvas>
+    <div class="game-vignette" aria-hidden="true"></div>
+    <div class="zone-vignette" id="zone-vignette" aria-hidden="true"></div>
+    <div class="dmg-vignette" id="dmg-vignette" aria-hidden="true"></div>
+
+    <!-- HUD superior -->
+    <div class="hud-top-left">
+      <div class="hud-brand">
+        <span class="hud-brand-mark"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 10v18c0 8-8 13-18 15C10 41 2 36 2 28V10z" fill="#ff8a1f"/><path d="M20 5 34 12v16c0 6.2-6.4 10.2-14 12-7.6-1.8-14-5.8-14-12V12z" fill="#0c1a17"/><path d="M21 10c1.4 5 6.8 7.2 6.8 12.8a6.8 6.8 0 0 1-13.6 0c0-2.4 1.2-4.1 2.8-5.3.2 2.2 1.2 3.4 2.4 3.8-.2-4-1.2-7.2 1.6-11.3z" fill="#ffb23e"/></svg></span>
+        <strong>ILHA BRAVA</strong>
+      </div>
+      <div class="hud-match">
+        <div class="match-stat"><span class="match-ico" data-icon="users"></span><div><small>RESTAM</small><strong id="alive-count">20</strong></div></div>
+        <div class="match-stat"><span class="match-ico" data-icon="skull"></span><div><small>ABATES</small><strong id="kill-count">0</strong></div></div>
+      </div>
+      <button class="hud-square-btn" id="btn-pause" aria-label="Pausar partida" title="Pausar (Esc)"><span data-icon="pause"></span></button>
+    </div>
+
+    <div class="hud-right">
+      <div class="minimap-card">
+        <div class="minimap-canvas-wrap"><canvas id="minimap" width="440" height="440" aria-label="Minimapa"></canvas></div>
+        <div class="zone-chip" id="zone-chip">
+          <span class="zone-ico" data-icon="target"></span>
+          <div><small id="zone-state">ZONA 1</small><strong id="zone-timer">0:20</strong></div>
+        </div>
+      </div>
+      <div class="kill-feed" id="kill-feed" aria-live="polite"></div>
+    </div>
+
+    <!-- HUD de combate -->
+    <div class="combat-hud" id="combat-hud">
+      <div class="vitals">
+        <div class="vital-head"><span><span class="ico" data-icon="heart"></span>VIDA</span><strong id="hp-text">100</strong></div>
+        <div class="bar hp"><i id="hp-fill"></i></div>
+        <div class="shield-line" id="shield-line"><div class="bar shield"><i id="shield-fill"></i></div><span id="shield-text">+0</span></div>
+        <div class="vital-name"><i></i>VOCÊ <span id="vital-poi"></span></div>
+      </div>
+
+      <div class="ability-bar" id="ability-bar" aria-label="Habilidades"></div>
+
+      <div class="weapon-panel">
+        <div class="weapon-top">
+          <div class="weapon-id"><small id="weapon-class">PISTOLA</small><strong id="weapon-name">PT-9</strong></div>
+          <div class="ammo"><strong id="ammo-mag">12</strong><span>/</span><em id="ammo-reserve">48</em></div>
+        </div>
+        <div class="reload-line"><i id="reload-fill"></i></div>
+        <div class="weapon-bottom">
+          <span class="weapon-slot-tag" id="weapon-slot-tag">ARMA 1</span>
+          <div class="weapon-actions">
+            <button class="hud-action" id="btn-heal" aria-label="Usar kit médico" title="Curar (H)"><span data-icon="medkit"></span><b id="medkit-count">2</b><kbd>H</kbd></button>
+            <button class="hud-action" id="btn-switch" aria-label="Trocar de arma" title="Trocar arma (Q)"><span data-icon="swap"></span><kbd>Q</kbd></button>
+            <button class="hud-action" id="btn-reload" aria-label="Recarregar" title="Recarregar (R)"><span data-icon="reload"></span><kbd>R</kbd></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles de toque -->
+    <div class="touch-controls" id="touch-controls" aria-hidden="true">
+      <div class="joystick joystick-left" id="stick-move"><div class="stick-base"><div class="stick-ring"></div><div class="stick-knob"></div><span>MOVER</span></div></div>
+      <div class="joystick joystick-right" id="stick-aim"><div class="stick-base"><div class="stick-ring"></div><div class="stick-knob"></div><span>MIRAR / ATIRAR</span></div></div>
+    </div>
+
+    <!-- HUD de salto -->
+    <div class="drop-hud" id="drop-hud">
+      <div class="drop-top">
+        <span class="drop-kicker">FASE DE DROP</span>
+        <div class="drop-route"><span>CAMPUS AURORA</span><i></i><span>CENTRAL CINZA</span><i></i><span>PICO DO FAROL</span></div>
+        <p id="drop-tip">Pule quando quiser. Quanto mais perto de uma região, mais saque você encontra.</p>
+      </div>
+      <div class="drop-bottom">
+        <button class="btn-jump" id="btn-jump"><span class="jump-key">ESPAÇO</span><strong>SALTAR DA AERONAVE</strong><span class="jump-arrow" data-icon="arrowRight"></span></button>
+        <small id="auto-jump-note">Pulo automático em 5s perto da Central Cinza</small>
+      </div>
+    </div>
+
+    <!-- Avisos -->
+    <div class="steal-toast" id="steal-toast" role="status" aria-live="polite">
+      <div class="steal-icon" id="steal-icon"></div>
+      <div class="steal-copy">
+        <span class="steal-kicker" id="steal-kicker">HABILIDADE ROUBADA</span>
+        <strong id="steal-name">Pulso Curativo</strong>
+        <small id="steal-desc">Recupera 45 de vida instantaneamente.</small>
+      </div>
+      <span class="steal-slot" id="steal-slot">ESPAÇO 2</span>
+    </div>
+    <div class="hint-toast" id="hint-toast" role="status"></div>
+    <button class="pickup-prompt" id="pickup-prompt" hidden><kbd>E</kbd><span><small>PEGAR</small><strong id="pickup-name">FAL-7</strong></span><em id="pickup-rar">ÉPICO</em></button>
+    <div class="controls-hint" id="controls-hint"><kbd>WASD</kbd> mover <i>·</i> <kbd>MOUSE</kbd> mirar/atirar <i>·</i> <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> habilidades <i>·</i> <kbd>E</kbd> pegar <i>·</i> <kbd>R</kbd> recarregar <i>·</i> <kbd>H</kbd> curar</div>
+
+    <!-- Pausa -->
+    <div class="overlay pause-overlay" id="pause-overlay" hidden>
+      <div class="pause-card">
+        <span class="mini-kicker">PARTIDA PAUSADA</span>
+        <h2>PAUSA</h2>
+        <div class="controls-grid">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>Mover o operador</span>
+          <div><kbd>MOUSE</kbd></div><span>Mirar e segurar para atirar</span>
+          <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div><span>Usar habilidade do espaço</span>
+          <div><kbd>E</kbd></div><span>Pegar arma próxima</span>
+          <div><kbd>R</kbd> <kbd>Q</kbd> <kbd>H</kbd></div><span>Recarregar · trocar arma · curar</span>
+          <div><kbd>ESC</kbd></div><span>Pausar ou continuar</span>
+        </div>
+        <p class="pause-note">No celular: use os analógicos virtuais, os botões de habilidade e os atalhos da mochila.</p>
+        <div class="overlay-actions">
+          <button class="btn-primary" id="btn-resume">CONTINUAR</button>
+          <button class="btn-ghost" id="btn-restart-pause">RECOMEÇAR</button>
+          <button class="btn-ghost danger" id="btn-exit-pause">SAIR PARA O LOBBY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="overlay result-overlay" id="result-overlay" hidden>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="result-card" id="result-card">
+        <span class="result-kicker" id="result-kicker">FIM DE JOGO</span>
+        <h2 class="result-title" id="result-title">VOCÊ CAIU</h2>
+        <p class="result-sub" id="result-sub">A ilha não perdoou.</p>
+        <div class="result-main">
+          <div class="result-place"><small>COLOCAÇÃO</small><div><strong id="result-place">#7</strong><span>/ 20</span></div></div>
+          <div class="result-stats">
+            <div><small>ABATES</small><strong id="result-kills">0</strong></div>
+            <div><small>DANO</small><strong id="result-damage">0</strong></div>
+            <div><small>ROUBADAS</small><strong id="result-stolen">0</strong></div>
+            <div><small>TEMPO</small><strong id="result-time">0:00</strong></div>
+          </div>
+        </div>
+        <div class="result-abilities" id="result-abilities"></div>
+        <div class="overlay-actions">
+          <button class="btn-primary" id="btn-again">JOGAR NOVAMENTE</button>
+          <button class="btn-ghost" id="btn-to-lobby">VOLTAR AO LOBBY</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- CODEX / MODAL                                                    -->
+  <!-- ================================================================ -->
+  <div class="modal-backdrop" id="codex" role="dialog" aria-modal="true" aria-labelledby="codex-title" hidden>
+    <div class="codex">
+      <header class="codex-head">
+        <div><span class="mini-kicker">CENTRAL DE INFORMAÇÕES</span><h2 id="codex-title">HABILIDADES</h2></div>
+        <button class="icon-btn" id="codex-close" aria-label="Fechar"><span data-icon="close"></span></button>
+      </header>
+      <div class="codex-tabs" role="tablist">
+        <button class="codex-tab is-active" data-tab="abilities" role="tab">Habilidades</button>
+        <button class="codex-tab" data-tab="arsenal" role="tab">Arsenal</button>
+        <button class="codex-tab" data-tab="ranking" role="tab">Ranking</button>
+      </div>
+      <div class="codex-body" id="codex-body"></div>
+    </div>
+  </div>
+
+  <!-- overlay de entrada na partida -->
+  <div class="deploy-overlay" id="deploy-overlay" hidden>
+    <div class="deploy-box">
+      <span class="deploy-kicker">PREPARANDO DROP</span>
+      <strong>ILHA BRAVA</strong>
+      <div class="deploy-route"><span>CAMPUS AURORA</span><i></i><span>CENTRAL CINZA</span><i></i><span>PICO DO FAROL</span></div>
+      <div class="deploy-bar"><i></i></div>
+      <small>Conectando ao servidor brasileiro…</small>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
